@@ -14,7 +14,12 @@ class AppTabsScreen extends StatelessWidget {
     return AutoTabsRouter(
       duration: .zero,
       homeIndex: 0,
-      routes: const [HomeRoute(), SearchRoute(), ActivityRoute(), ProfileRoute()],
+      routes: const [
+        HomeRoute(),
+        SearchRoute(),
+        ActivityRoute(),
+        ProfileRoute(),
+      ],
       builder: (context, child) => Scaffold(
         // ignore: prefer_const_constructors
         bottomNavigationBar: AppNavigationBar(),
@@ -31,14 +36,19 @@ class AppNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tabsRouter = AutoTabsRouter.of(context);
     return NavigationBar(
+
+      height: BigSpacing.sm,
       backgroundColor: context.colors.surface,
       selectedIndex: tabsRouter.activeIndex,
       onDestinationSelected: tabsRouter.setActiveIndex,
       indicatorShape: const RoundedSuperellipseBorder(
-        borderRadius: Rounding.lg
+        borderRadius: Rounding.lg,
       ),
       destinations: const [
-        NavigationDestination(icon: FaIcon(FontAwesomeIcons.house), label: "Home"),
+        NavigationDestination(
+          icon: FaIcon(FontAwesomeIcons.house),
+          label: "Home",
+        ),
         NavigationDestination(
           icon: FaIcon(FontAwesomeIcons.magnifyingGlass),
           label: "Search",
@@ -47,7 +57,10 @@ class AppNavigationBar extends StatelessWidget {
           icon: FaIcon(FontAwesomeIcons.compass),
           label: "Activity",
         ),
-        NavigationDestination(icon: FaIcon(FontAwesomeIcons.user), label: "Account"),
+        NavigationDestination(
+          icon: FaIcon(FontAwesomeIcons.user),
+          label: "Account",
+        ),
       ],
     );
   }

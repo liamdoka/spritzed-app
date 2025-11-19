@@ -17,6 +17,7 @@ class MainApp extends ConsumerWidget {
     return MaterialApp.router(
       routerConfig: router.config(),
       themeMode: .light,
+      debugShowCheckedModeBanner: false,
       theme: buildTheme(lightThemeData),
       darkTheme: buildTheme(darkThemeData),
     );

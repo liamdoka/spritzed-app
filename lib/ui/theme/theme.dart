@@ -19,7 +19,6 @@ final darkThemeData = ThemeData.from(
   ),
 );
 
-
 ThemeData buildTheme(ThemeData baseTheme) {
   final sans = GoogleFonts.latoTextTheme(baseTheme.textTheme);
   final serif = GoogleFonts.elMessiriTextTheme(baseTheme.textTheme);
@@ -34,7 +33,7 @@ ThemeData buildTheme(ThemeData baseTheme) {
       headlineSmall: serif.headlineSmall,
 
       // TODO: Maybe remove
-      labelMedium: serif.labelMedium?.copyWith(fontWeight: .w700)
-    )
+      labelMedium: serif.labelMedium?.copyWith(fontWeight: .w700),
+    ),
   );
 }
