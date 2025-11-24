@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FragranceModel {
 
- String get id; String get name; String get house; FragranceNotesModel get notes;
+ String get id; String get name; String get house; FragranceNotesModel get notes; FragranceConcentration get concentration; String? get imagePath; String? get imageUrl;
 /// Create a copy of FragranceModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $FragranceModelCopyWith<FragranceModel> get copyWith => _$FragranceModelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FragranceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.house, house) || other.house == house)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FragranceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.house, house) || other.house == house)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,house,notes);
+int get hashCode => Object.hash(runtimeType,id,name,house,notes,concentration,imagePath,imageUrl);
 
 @override
 String toString() {
-  return 'FragranceModel(id: $id, name: $name, house: $house, notes: $notes)';
+  return 'FragranceModel(id: $id, name: $name, house: $house, notes: $notes, concentration: $concentration, imagePath: $imagePath, imageUrl: $imageUrl)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $FragranceModelCopyWith<$Res>  {
   factory $FragranceModelCopyWith(FragranceModel value, $Res Function(FragranceModel) _then) = _$FragranceModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String house, FragranceNotesModel notes
+ String id, String name, String house, FragranceNotesModel notes, FragranceConcentration concentration, String? imagePath, String? imageUrl
 });
 
 
@@ -62,13 +62,16 @@ class _$FragranceModelCopyWithImpl<$Res>
 
 /// Create a copy of FragranceModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? house = null,Object? notes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? house = null,Object? notes = null,Object? concentration = null,Object? imagePath = freezed,Object? imageUrl = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,house: null == house ? _self.house : house // ignore: cast_nullable_to_non_nullable
 as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as FragranceNotesModel,
+as FragranceNotesModel,concentration: null == concentration ? _self.concentration : concentration // ignore: cast_nullable_to_non_nullable
+as FragranceConcentration,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of FragranceModel
@@ -162,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String house,  FragranceNotesModel notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String house,  FragranceNotesModel notes,  FragranceConcentration concentration,  String? imagePath,  String? imageUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FragranceModel() when $default != null:
-return $default(_that.id,_that.name,_that.house,_that.notes);case _:
+return $default(_that.id,_that.name,_that.house,_that.notes,_that.concentration,_that.imagePath,_that.imageUrl);case _:
   return orElse();
 
 }
@@ -183,10 +186,10 @@ return $default(_that.id,_that.name,_that.house,_that.notes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String house,  FragranceNotesModel notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String house,  FragranceNotesModel notes,  FragranceConcentration concentration,  String? imagePath,  String? imageUrl)  $default,) {final _that = this;
 switch (_that) {
 case _FragranceModel():
-return $default(_that.id,_that.name,_that.house,_that.notes);case _:
+return $default(_that.id,_that.name,_that.house,_that.notes,_that.concentration,_that.imagePath,_that.imageUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +206,10 @@ return $default(_that.id,_that.name,_that.house,_that.notes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String house,  FragranceNotesModel notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String house,  FragranceNotesModel notes,  FragranceConcentration concentration,  String? imagePath,  String? imageUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _FragranceModel() when $default != null:
-return $default(_that.id,_that.name,_that.house,_that.notes);case _:
+return $default(_that.id,_that.name,_that.house,_that.notes,_that.concentration,_that.imagePath,_that.imageUrl);case _:
   return null;
 
 }
@@ -218,13 +221,16 @@ return $default(_that.id,_that.name,_that.house,_that.notes);case _:
 
 
 class _FragranceModel extends FragranceModel {
-  const _FragranceModel({required this.id, required this.name, required this.house, required this.notes}): super._();
+  const _FragranceModel({required this.id, required this.name, required this.house, required this.notes, required this.concentration, this.imagePath, this.imageUrl}): super._();
   
 
 @override final  String id;
 @override final  String name;
 @override final  String house;
 @override final  FragranceNotesModel notes;
+@override final  FragranceConcentration concentration;
+@override final  String? imagePath;
+@override final  String? imageUrl;
 
 /// Create a copy of FragranceModel
 /// with the given fields replaced by the non-null parameter values.
@@ -236,16 +242,16 @@ _$FragranceModelCopyWith<_FragranceModel> get copyWith => __$FragranceModelCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FragranceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.house, house) || other.house == house)&&(identical(other.notes, notes) || other.notes == notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FragranceModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.house, house) || other.house == house)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.concentration, concentration) || other.concentration == concentration)&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,house,notes);
+int get hashCode => Object.hash(runtimeType,id,name,house,notes,concentration,imagePath,imageUrl);
 
 @override
 String toString() {
-  return 'FragranceModel(id: $id, name: $name, house: $house, notes: $notes)';
+  return 'FragranceModel(id: $id, name: $name, house: $house, notes: $notes, concentration: $concentration, imagePath: $imagePath, imageUrl: $imageUrl)';
 }
 
 
@@ -256,7 +262,7 @@ abstract mixin class _$FragranceModelCopyWith<$Res> implements $FragranceModelCo
   factory _$FragranceModelCopyWith(_FragranceModel value, $Res Function(_FragranceModel) _then) = __$FragranceModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String house, FragranceNotesModel notes
+ String id, String name, String house, FragranceNotesModel notes, FragranceConcentration concentration, String? imagePath, String? imageUrl
 });
 
 
@@ -273,13 +279,16 @@ class __$FragranceModelCopyWithImpl<$Res>
 
 /// Create a copy of FragranceModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? house = null,Object? notes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? house = null,Object? notes = null,Object? concentration = null,Object? imagePath = freezed,Object? imageUrl = freezed,}) {
   return _then(_FragranceModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,house: null == house ? _self.house : house // ignore: cast_nullable_to_non_nullable
 as String,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as FragranceNotesModel,
+as FragranceNotesModel,concentration: null == concentration ? _self.concentration : concentration // ignore: cast_nullable_to_non_nullable
+as FragranceConcentration,imagePath: freezed == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

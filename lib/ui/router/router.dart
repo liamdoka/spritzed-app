@@ -10,7 +10,7 @@ Raw<AppRouter> appRouter(Ref ref) => AppRouter();
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
   @override
-  RouteType get defaultRouteType => const RouteType.cupertino();
+  RouteType get defaultRouteType => const RouteType.adaptive();
 
   @override
   List<AutoRoute> get routes => [
@@ -24,5 +24,7 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page),
       ],
     ),
+
+    AutoRoute(page: FragranceDetailsRoute.page),
   ];
 }

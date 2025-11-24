@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:spritzed_app/domain/models/user.dart';
+import 'package:spritzed_app/ui/components/star_rating_widget.dart';
 import 'package:spritzed_app/ui/theme/sizes.dart';
 import 'package:spritzed_app/utils/theme_extensions.dart';
 
 class FeedPost extends StatelessWidget {
   final PostModel post;
-  const FeedPost({super.key, this.post = .mock});
+  final int index;
+
+  const FeedPost({super.key, required this.post, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +59,19 @@ class FeedPost extends StatelessWidget {
             children: [
               Flexible(
                 flex: 1,
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: DecoratedBox(
-                    decoration: const BoxDecoration(
-                      borderRadius: Rounding.sm,
-                      color: Colors.white,
+                child: Padding(
+                  padding: const .all(Spacing.sm),
+                  child: ClipRRect(
+                    borderRadius: Rounding.sm,
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: Image.asset(
+                        post.fragrance?.imagePath ??
+                            (index.isEven
+                                ? "assets/images/jo-malone.webp"
+                                : "assets/images/korres.webp"),
+                      ),
                     ),
-                    child: Image.asset("assets/images/perfume.webp"),
                   ),
                 ),
               ),
@@ -94,6 +102,8 @@ class FeedPost extends StatelessWidget {
                           ),
                         ],
                       ),
+                      if (post.rating case final rating?)
+                        StarRatingWidget(rating: rating),
                       if (post.content != null)
                         Text(post.content!, style: context.fonts.bodyMedium),
                     ],

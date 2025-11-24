@@ -23,6 +23,9 @@ abstract class FragranceModel with _$FragranceModel {
     required String name,
     required String house,
     required FragranceNotesModel notes,
+    required FragranceConcentration concentration,
+    String? imagePath,
+    String? imageUrl,
   }) = _FragranceModel;
 
   const FragranceModel._();
@@ -31,7 +34,36 @@ abstract class FragranceModel with _$FragranceModel {
     id: "0",
     name: "English Pear & Freesia",
     house: "Jo Malone",
+    concentration: .edp,
+    notes: .mockComplex,
+    imagePath: "assets/images/jo-malone.webp",
+  );
+
+  static const mockTwo = FragranceModel(
+    id: "1",
+    name: "Cashmere Kumquat",
+    house: "Korres",
+    concentration: .edt,
     notes: .mockSimple,
+    imagePath: "assets/images/korres.webp",
+  );
+
+  static const mockThree = FragranceModel(
+    id: "2",
+    name: "Mandarin & Green Tea",
+    house: "Acca Kappa",
+    concentration: .edp,
+    notes: .mockComplex,
+    imagePath: "assets/images/acca-kappa.webp",
+  );
+
+  static const mockFour = FragranceModel(
+    id: "3",
+    name: "Bulletproof",
+    house: "Tokyo Milk",
+    concentration: .edp,
+    notes: .mockSimple,
+    imagePath: "assets/images/tokyomilk.webp",
   );
 }
 
